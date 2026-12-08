@@ -85,8 +85,8 @@ def create_handoff(folder: Path, project: Row) -> None:
                         encoding="utf-8")
     (folder / "workbench-open.js").write_text("window.workbenchEditorUrl = null;\n", encoding="utf-8")
     launcher = folder / "打开可编辑工作台.command"
-    launcher.write_text('#!/bin/sh\nexec python3 "${CODEX_HOME:-$HOME/.codex}/skills/b2b-seo-site-architecture/'
-                        'scripts/workbench.py" --workbench "$(dirname "$0")" --open\n', encoding="utf-8")
+    launcher.write_text('#!/bin/sh\nexec python3 "${CODEX_HOME:-$HOME/.codex}/skills/mj-b2b-seo-site-architecture/'
+                        'scripts/workbench.py" --workbench "$(dirname "$0")" --open\n', encoding="utf-8", newline="\n")
     launcher.chmod(0o755)
 
 

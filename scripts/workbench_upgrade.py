@@ -97,7 +97,7 @@ def upgrade_workbench(folder: Path, target_version: str, project_root: Path | No
                    for k, (asset, _) in VIEWS.items()}
         prior_upgrade = obj(data.get("editor_upgrade", {}))
         if version == target_version or prior_upgrade.get("version") == target_version:
-            require(all(originals[k] == content for k, content in updated.items()),
+            require(all(originals[k].replace(b"\r\n", b"\n") == content for k, content in updated.items()),
                     "The saved editor version differs from its HTML. Restore the verified editor files before retrying.")
             if prior_upgrade:
                 name = f".workbench-originals-{prior_upgrade.get('from_version', version)}-{data['revision_id']}"

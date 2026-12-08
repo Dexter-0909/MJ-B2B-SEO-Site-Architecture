@@ -31,7 +31,7 @@ from workbench_update import UpdateBase
 from workbench_upgrade import upgrade_workbench
 
 VERSION = "0.5.0"
-TOOL_VERSION = "0.10.1"
+TOOL_VERSION = "0.10.0"
 BILINGUAL_VERSIONS = {"0.4.0", VERSION}
 DESIGN_VERSIONS = {"0.3.0", *BILINGUAL_VERSIONS}
 SUPPORTED_VERSIONS = {"0.1.0", "0.2.0", *DESIGN_VERSIONS}
@@ -1096,7 +1096,7 @@ def compile_architecture(plan_path: Path, keywords_path: Path, out: Path, analys
                    f"其中{sum(p.get('state') == 'conditional' for p in pages.values())}个节点因业务条件仍待定；"
                    "待核页面先保留资料要求，不进入正式导航。所有规划页仍需真实内容后才能发布。", "",
                    "## 交给 WordPress Builder Harness", "",
-                   "当前阶段：架构与模板设计简报。下一步由wordpress-builder接续到核心页/模板代表页设计；"
+                   "当前阶段：架构与模板设计简报。下一步由项目登记的 WordPress Builder 接续核心页及模板代表页设计，未登记时可用 MJ-WP-builder。"
                    "本资料未生成视觉稿、客户WordPress模板或已发布文章。", "",
                    "入口：index.html、mindmap.md、pages.csv、navigation.csv、templates.csv；"
                    "文章选题单独见content-plan.csv，竞品页面依据见ranked-url-summary.csv。", "",
